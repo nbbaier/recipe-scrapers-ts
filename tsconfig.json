@@ -2,6 +2,8 @@
   "compilerOptions": {
     // ES2022 keeps static class fields native; lowered ones block tree-shaking.
     "target": "ES2022",
+    // tsup sets the deprecated baseUrl when it builds declarations.
+    "ignoreDeprecations": "6.0",
     "module": "ESNext",
     "lib": ["ES2020"],
     "moduleResolution": "bundler",

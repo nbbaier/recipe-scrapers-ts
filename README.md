@@ -70,6 +70,7 @@ src/
 | ----------------------------- | ---------------------------------------------- |
 | `bun test`                    | Run tests                                      |
 | `bun run build`               | Build to dist/                                 |
+| `bun run check-package`       | Verify the packed build installs and loads     |
 | `bun run sync-test-data`      | Sync test data from upstream Python repo       |
 | `bun run type-check`          | TypeScript type checking                       |
 | `bun run lint`                | Lint with Biome                                |
