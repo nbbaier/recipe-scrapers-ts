@@ -1,4 +1,4 @@
-# recipe-scrapers-ts
+# @nbbaier/recipe-scrapers
 
 TypeScript port of the popular [recipe-scrapers](https://github.com/hhursev/recipe-scrapers) Python library. Extract structured recipe data from 500+ cooking websites.
 
@@ -25,7 +25,7 @@ bun run build
 ## Usage
 
 ```typescript
-import { scrapeHtml } from "recipe-scrapers-ts";
+import { scrapeHtml } from "@nbbaier/recipe-scrapers";
 
 // Scrape a supported site
 const scraper = scrapeHtml(html, "https://allrecipes.com/recipe/123");

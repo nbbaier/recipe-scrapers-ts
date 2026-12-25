@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "recipe-scrapers-ts",
+      "name": "@nbbaier/recipe-scrapers",
       "dependencies": {
         "cheerio": "^1.2.0",
         "jsonld": "^9.0.0",

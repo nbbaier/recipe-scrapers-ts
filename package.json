@@ -20,7 +20,7 @@
     "ultracite": "7.8.4",
     "vitest": "^4.1.2"
   },
-  "name": "recipe-scrapers-ts",
+  "name": "@nbbaier/recipe-scrapers",
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --clean --sourcemap",
     "build:quiet": "tsup src/index.ts --format cjs,esm --dts --clean --sourcemap --silent",
@@ -75,6 +75,9 @@
   ],
   "author": "",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/nbbaier/recipe-scrapers-ts.git"
