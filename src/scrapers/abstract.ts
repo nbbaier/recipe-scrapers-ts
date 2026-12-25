@@ -7,10 +7,10 @@
  */
 
 import { type CheerioAPI, load } from "cheerio";
+import { settings } from "../default-plugins";
 import { ElementNotFoundInHtml, NotImplementedError } from "../exceptions";
 import { OpenGraph } from "../parsers/opengraph";
 import { SchemaOrg } from "../parsers/schema-org";
-import { settings } from "../settings";
 import type { IngredientGroup, Recipe } from "../types/recipe";
 import { groupIngredients } from "../utils/grouping";
 

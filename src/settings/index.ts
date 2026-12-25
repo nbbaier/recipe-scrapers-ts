@@ -122,22 +122,24 @@ export function updateSettings(customSettings: Partial<Settings>): void {
 }
 
 /**
- * Configure plugins (called after all plugins are loaded)
+ * Configure plugins (called after all plugins are loaded) and return the
+ * shared settings object.
  * This should only be called once during initialization
  */
 let pluginsConfigured = false;
 
 export function configureDefaultPlugins(
   plugins: (typeof PluginInterface)[]
-): void {
+): Settings {
   if (pluginsConfigured) {
     console.warn(
       "configureDefaultPlugins() has already been called. Ignoring subsequent call."
     );
-    return;
+    return settings;
   }
 
   settings.PLUGINS = [...plugins];
   defaultSettings.PLUGINS = [...plugins];
   pluginsConfigured = true;
+  return settings;
 }

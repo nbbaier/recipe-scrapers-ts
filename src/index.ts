@@ -5,6 +5,8 @@
  * Extract recipe data from 518+ cooking websites.
  */
 
+// Settings exports
+export { settings } from "./default-plugins";
 // Exception exports
 export {
   ElementNotFoundInHtml,
@@ -36,8 +38,7 @@ export * from "./plugins";
 // Scraper exports
 export { AbstractScraper } from "./scrapers/abstract";
 export * from "./scrapers/sites";
-// Settings exports
-export { resetSettings, settings, updateSettings } from "./settings";
+export { resetSettings, updateSettings } from "./settings";
 // Type exports
 export type { IngredientGroup, Nutrients, Recipe } from "./types/recipe";
 export type { ScraperConstructor } from "./types/scraper";
@@ -47,6 +48,3 @@ export * from "./utils";
 
 // Version
 export const VERSION = "0.1.0";
-
-// Initialize default plugins
-import "./default-plugins";
