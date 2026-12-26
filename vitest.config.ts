@@ -10,7 +10,10 @@ export default defineConfig({
     environment: "node",
 
     // Test file patterns
-    include: ["tests/**/*.{test,spec}.ts"],
+    include: [
+      "tests/**/*.{test,spec}.ts",
+      "src/packages/*/tests/**/*.{test,spec}.ts",
+    ],
 
     // Coverage configuration
     coverage: {
