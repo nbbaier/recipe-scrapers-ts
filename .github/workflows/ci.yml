@@ -62,7 +62,24 @@ jobs:
          - name: Install dependencies
            run: bun install --frozen-lockfile
 
+         # The fixtures are a 300 MB clone of upstream, so reuse them until
+         # upstream moves or the sync script changes.
+         - name: Resolve upstream test data revision
+           id: upstream
+           run: |
+              sha=$(git ls-remote https://github.com/hhursev/recipe-scrapers.git HEAD | cut -f1)
+              test -n "$sha"
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+         - name: Restore test data
+           id: test-data
+           uses: actions/cache@v4
+           with:
+              path: test_data
+              key: test-data-${{ steps.upstream.outputs.sha }}-${{ hashFiles('scripts/sync-test-data.sh') }}
+
          - name: Sync test data
+           if: steps.test-data.outputs.cache-hit != 'true'
            run: bun run sync-test-data
 
          - name: Test
