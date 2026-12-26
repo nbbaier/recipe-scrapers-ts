@@ -18,11 +18,13 @@
     "tsup": "^8.5.1",
     "typescript": "^6.0.2",
     "ultracite": "7.8.4",
+    "vite-plus": "1.7.0",
     "vitest": "^4.1.2"
   },
   "name": "@nbbaier/recipe-scrapers",
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --clean --sourcemap",
+    "build:cached": "rm -rf dist && vp run --cache build",
     "build:quiet": "tsup src/index.ts --format cjs,esm --dts --clean --sourcemap --silent",
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
     "test": "vitest run",
@@ -36,6 +38,7 @@
     "format": "biome format",
     "format:fix": "ultracite format --write",
     "type-check": "tsc --noEmit",
+    "type-check:cached": "vp run --cache type-check",
     "test:scrapers": "bun run build:quiet && bun scripts/test-scrapers.ts",
     "validate-parity": "bun run build:quiet && bun scripts/validate-parity.ts",
     "check-package": "bun scripts/check-package.ts",

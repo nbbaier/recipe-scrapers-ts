@@ -77,6 +77,12 @@ src/
 | `bun run compare -- <domain>` | Compare output with Python for a specific site |
 | `bun run validate-parity`     | Validate all scrapers against Python output    |
 
+For repeated local builds and type checks, use `bun run build:cached` and
+`bun run type-check:cached`. These optional commands use Vite+ with Node
+`^22.18.0 || ^24.11.0 || >=26.0.0`. The cached build clears `dist/` before
+restoring files so stale outputs cannot enter the package. Use `bun run build`
+and `bun run type-check` to bypass the cache, including after changing runtimes.
+
 ### Test Data
 
 Test data (HTML snapshots + expected JSON) is synced from the [upstream Python repo](https://github.com/hhursev/recipe-scrapers). Run `bun run sync-test-data` after cloning to pull the latest test data.
